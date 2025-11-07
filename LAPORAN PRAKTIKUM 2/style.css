@@ -1,0 +1,131 @@
+/* ---------- Efek Fade-In Saat Pertama Dibuka ---------- */
+body {
+    opacity: 0;
+    animation: fadeIn 1.2s ease-in-out forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- Gaya Umum ---------- */
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f5f5f5;
+    color: #222;
+
+    /*  Transisi halus semua perubahan */
+    transition: background-color 0.8s ease, color 0.8s ease, font-family 0.8s ease;
+}
+
+h1, h2, h3, p, .content, .mode-btn {
+    transition: all 0.6s ease-in-out;
+}
+
+h1 {
+    text-align: center;
+    color: #2c3e50;
+}
+
+h2 {
+    text-align: center;
+    color: #34495e;
+}
+
+h3 {
+    cursor: pointer;
+    background-color: #3498db;
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+h3:hover {
+    background-color: #2980b9;
+    transform: scale(1.03);
+}
+
+.content {
+    background-color: white;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 10px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+/* ---------- Tombol Mode ---------- */
+.mode-btn {
+    display: block;
+    margin: 20px auto;
+    padding: 10px 20px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    background-color: #27ae60;
+    color: white;
+    cursor: pointer;
+}
+
+.mode-btn:hover {
+    background-color: #1e8449;
+    transform: scale(1.05);
+}
+
+/* ---------- Mode Berantakan ---------- */
+body.messy {
+    background-color: #ffcc00;
+    color: #ff00ff;
+    font-family: 'Comic Sans MS', cursive;
+}
+
+body.messy h3 {
+    background-color: #ff0066;
+    font-size: 26px;
+    transform: rotate(-2deg);
+}
+
+body.messy .content {
+    background-color: #00ffff;
+    padding: 30px;
+    border: 5px dotted red;
+    box-shadow: none;
+}
+/* ---------- Responsif ---------- */
+@media (min-width: 1024px) {
+    .container {
+        display: flex;
+        flex-direction: row;
+        gap: 20px;
+    }
+    .content {
+        flex: 1;
+    }
+}
+
+@media (min-width: 600px) and (max-width: 1023px) {
+    .content {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 599px) {
+    .content {
+        font-size: 18px;
+        padding: 20px;
+    }
+    h3 {
+        font-size: 20px;
+    }
+    .mode-btn {
+        font-size: 18px;
+        padding: 12px 24px;
+    }
+}
